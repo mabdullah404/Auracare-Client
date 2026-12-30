@@ -58,14 +58,14 @@ export const metadata = {
     images: [
       {
         url: "/opengraph-image",
-        width: 1200,
-        height: 630,
-        alt: "AuraCare — Next-Gen Telehealth & Specialist Care Booking Platform",
+        width: 512,
+        height: 512,
+        alt: "AuraCare",
       },
     ],
   },
   twitter: {
-    card: "summary_large_image",
+    card: "summary",
     title: "AuraCare — Next-Gen Telehealth & Specialist Care Booking Platform",
     description:
       "Book BMDC-verified medical specialists, inspect live slots, and get 24/7 AI health triage.",
