@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-heading: var(--font-outfit), "Outfit", system-ui, sans-serif;
+  --font-mono: var(--font-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-brand: #0D9488;
+  --color-brand-hover: #0F766E;
+  --color-brand-light: #F0FDFA;
+  --color-brand-dark: #14B8A6;
+}
+
+:root {
+  --bg-page: #FFFFFF;
+  --bg-subtle: #F8FAFC;
+  --bg-card: #FFFFFF;
+  --bg-tint: #F0FDFA;
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --border-subtle: #E2E8F0;
+  --brand-primary: #0D9488;
+  --brand-hover: #0F766E;
+}
+
+.dark {
+  --bg-page: #0B1120;
+  --bg-subtle: #111827;
+  --bg-card: #111827;
+  --bg-tint: rgba(20, 184, 166, 0.1);
+  --text-primary: #F8FAFC;
+  --text-secondary: #94A3B8;
+  --border-subtle: #1E293B;
+  --brand-primary: #14B8A6;
+  --brand-hover: #0D9488;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-variant-numeric: tabular-nums;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* Soft clinical glass & elevated card glow */
+.clinical-card {
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(13, 148, 136, 0.12);
+}
+
+.dark .clinical-card {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 28px -12px rgba(20, 184, 166, 0.14);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  letter-spacing: -0.028em;
+}
+
+/* Subtle clinical dot-grid pattern for hero backgrounds */
+.clinical-grid-bg {
+  background-image: radial-gradient(rgba(13, 148, 136, 0.12) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.dark .clinical-grid-bg {
+  background-image: radial-gradient(rgba(20, 184, 166, 0.14) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
