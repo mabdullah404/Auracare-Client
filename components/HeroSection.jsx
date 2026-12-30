@@ -137,13 +137,14 @@ export function HeroSection({ featuredPreview = [] }) {
             transition={{ duration: 0.5 }}
             className="lg:col-span-7 space-y-6"
           >
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F0FDFA] dark:bg-[#14B8A6]/15 border border-[#0D9488]/25 text-xs font-semibold text-[#0D9488] dark:text-[#14B8A6] shadow-xs">
-              <span className="relative flex h-2 w-2">
+            <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full bg-[#F0FDFA] dark:bg-[#14B8A6]/15 border border-[#0D9488]/25 text-[11px] sm:text-xs font-semibold text-[#0D9488] dark:text-[#14B8A6] shadow-xs max-w-full">
+              <span className="relative flex h-2 w-2 shrink-0">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#0D9488] opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-[#0D9488] dark:bg-[#14B8A6]" />
               </span>
-              <ShieldCheck className="w-4 h-4" strokeWidth={1.75} />
-              BMDC-Verified Telehealth &amp; Clinical Care Ecosystem
+              <ShieldCheck className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" strokeWidth={1.75} />
+              <span className="sm:hidden truncate">BMDC-Verified Telehealth Platform</span>
+              <span className="hidden sm:inline">BMDC-Verified Telehealth &amp; Clinical Care Ecosystem</span>
             </div>
 
             <h1 className="text-3xl sm:text-5xl lg:text-[3.3rem] font-extrabold text-slate-900 dark:text-white leading-[1.1] tracking-tight">
