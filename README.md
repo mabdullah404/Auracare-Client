@@ -2,7 +2,8 @@
 
 **AuraCare** is a modern, responsive, role-based telehealth and specialist appointment booking application built with **Next.js (App Router)**, **Tailwind CSS v4**, **Framer Motion**, **BetterAuth (MongoDB Adapter + Google OAuth)**, **Lucide React**, **Recharts**, and **jsPDF**.
 
-- **Live Deployment URL:** https://auracare-health.vercel.app
+- **Live Deployment URL:** https://auracare-client.vercel.app
+- **Live Backend API:** https://auracare-server.vercel.app
 - **Design System:** Single-Color Deep Clinical Teal (`#0D9488` Light / `#14B8A6` Dark) with Full Dark & Light Mode Toggle
 
 ---

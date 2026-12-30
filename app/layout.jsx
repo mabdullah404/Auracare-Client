@@ -39,10 +39,38 @@ export const viewport = {
 };
 
 export const metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_BETTER_AUTH_URL ||
+      process.env.BETTER_AUTH_URL ||
+      "https://auracare-client.vercel.app"
+  ),
   title: "AuraCare — Next-Gen Telehealth & Specialist Care Booking Platform",
   description:
     "Discover BMDC-verified medical specialists, inspect live consultation slots, get AI-guided health triage, and book online or in-person appointments seamlessly.",
   manifest: "/manifest.webmanifest",
+  openGraph: {
+    type: "website",
+    siteName: "AuraCare",
+    url: "https://auracare-client.vercel.app",
+    title: "AuraCare — Next-Gen Telehealth & Specialist Care Booking Platform",
+    description:
+      "Discover BMDC-verified medical specialists, inspect live consultation slots, get AI-guided health triage, and book online or in-person appointments seamlessly.",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "AuraCare — Next-Gen Telehealth & Specialist Care Booking Platform",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "AuraCare — Next-Gen Telehealth & Specialist Care Booking Platform",
+    description:
+      "Book BMDC-verified medical specialists, inspect live slots, and get 24/7 AI health triage.",
+    images: ["/opengraph-image"],
+  },
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
