@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useState, useEffect, useRef } from "react";
+import { motion, AnimatePresence, useInView } from "framer-motion";
 import {
   ChevronLeft,
   ChevronRight,
@@ -11,14 +11,48 @@ import {
   ShieldCheck,
   HeartHandshake,
   Sparkles,
+  Activity,
 } from "lucide-react";
 import { FadeIn } from "@/components/FadeIn";
 
 const METRICS = [
-  { label: "Consultations Completed", value: 10000, suffix: "+", icon: HeartHandshake },
-  { label: "Patient Satisfaction", value: 98.4, suffix: "%", decimals: 1, icon: Star },
-  { label: "Verified Specialists", value: 500, suffix: "+", icon: ShieldCheck },
-  { label: "AI Health Triage", value: 24, suffix: "/7", icon: Sparkles },
+  {
+    label: "Consultations Completed",
+    sub: "Online & In-Person",
+    badge: "Verified",
+    value: 10000,
+    suffix: "+",
+    fill: 0.92,
+    icon: HeartHandshake,
+  },
+  {
+    label: "Patient Satisfaction",
+    sub: "Verified Post-Visit Ratings",
+    badge: "4.9★ Avg",
+    value: 98.4,
+    suffix: "%",
+    decimals: 1,
+    fill: 0.98,
+    icon: Star,
+  },
+  {
+    label: "Verified Specialists",
+    sub: "BMDC Licensed Clinicians",
+    badge: "100% Checked",
+    value: 500,
+    suffix: "+",
+    fill: 0.86,
+    icon: ShieldCheck,
+  },
+  {
+    label: "AI Health Triage",
+    sub: "EN & বাংলা Instant Support",
+    badge: "< 2s Reply",
+    value: 24,
+    suffix: "/7",
+    fill: 1,
+    icon: Sparkles,
+  },
 ];
 
 const FALLBACK_REVIEWS = [
@@ -45,28 +79,31 @@ const FALLBACK_REVIEWS = [
   },
 ];
 
-function AnimatedCounter({ value, suffix = "", decimals = 0 }) {
+function AnimatedCounter({ value, suffix = "", decimals = 0, active = false }) {
   const [display, setDisplay] = useState(0);
 
   useEffect(() => {
-    let start = 0;
-    const duration = 1200;
-    const stepMs = 20;
-    const totalSteps = duration / stepMs;
-    const inc = value / totalSteps;
+    if (!active) return;
+    let rafId;
+    const duration = 1400;
+    const startTime = performance.now();
 
-    const timer = setInterval(() => {
-      start += inc;
-      if (start >= value) {
-        setDisplay(value);
-        clearInterval(timer);
+    const tick = (now) => {
+      const elapsed = now - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      // Smooth ease-out cubic curve
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setDisplay(value * eased);
+      if (progress < 1) {
+        rafId = requestAnimationFrame(tick);
       } else {
-        setDisplay(start);
+        setDisplay(value);
       }
-    }, stepMs);
+    };
 
-    return () => clearInterval(timer);
-  }, [value]);
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [value, active]);
 
   const formatted =
     decimals > 0 ? display.toFixed(decimals) : Math.round(display).toLocaleString();
@@ -82,6 +119,8 @@ function AnimatedCounter({ value, suffix = "", decimals = 0 }) {
 export function TrustMetrics({ testimonials = [] }) {
   const list = testimonials.length > 0 ? testimonials : FALLBACK_REVIEWS;
   const [index, setIndex] = useState(0);
+  const bannerRef = useRef(null);
+  const isBannerInView = useInView(bannerRef, { once: true, amount: 0.25 });
 
   const prev = () => setIndex((i) => (i === 0 ? list.length - 1 : i - 1));
   const next = () => setIndex((i) => (i === list.length - 1 ? 0 : i + 1));
@@ -89,31 +128,112 @@ export function TrustMetrics({ testimonials = [] }) {
 
   return (
     <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-      {/* Metrics Banner */}
-      <FadeIn>
-        <div className="rounded-3xl bg-[#0D9488] dark:bg-[#0F766E] text-white p-8 sm:p-10 shadow-xl shadow-[#0D9488]/15">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
-            {METRICS.map((m) => {
-              const Icon = m.icon;
-              return (
-                <div key={m.label} className="space-y-1.5">
-                  <div className="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center mb-3">
+      {/* Upgraded Animated Glassmorphic Clinical Impact Banner */}
+      <div
+        ref={bannerRef}
+        className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-[#0F766E] via-[#0D9488] to-[#065F46] text-white p-6 sm:p-9 lg:p-10 shadow-2xl shadow-[#0D9488]/20 border border-white/15"
+      >
+        {/* Subtle Clinical Dot-Grid Texture */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-20"
+          style={{
+            backgroundImage: "radial-gradient(rgba(255,255,255,0.45) 1px, transparent 1px)",
+            backgroundSize: "22px 22px",
+          }}
+        />
+
+        {/* Breathing Ambient Clinical Glow Orbs */}
+        <motion.div
+          aria-hidden="true"
+          animate={{ scale: [1, 1.18, 1], opacity: [0.18, 0.32, 0.18] }}
+          transition={{ duration: 6.5, repeat: Infinity, ease: "easeInOut" }}
+          className="pointer-events-none absolute -top-24 -right-20 w-80 h-80 rounded-full bg-teal-300/30 blur-3xl"
+        />
+        <motion.div
+          aria-hidden="true"
+          animate={{ scale: [1.1, 0.95, 1.1], opacity: [0.14, 0.28, 0.14] }}
+          transition={{ duration: 7.5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+          className="pointer-events-none absolute -bottom-28 -left-20 w-72 h-72 rounded-full bg-emerald-200/20 blur-3xl"
+        />
+
+        {/* Top Live Clinical Impact Header Strip */}
+        <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-7 pb-5 border-b border-white/15">
+          <div className="flex items-center gap-2.5">
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-xs border border-white/20 text-[11px] font-bold uppercase tracking-wider text-white">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-80" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-white" />
+              </span>
+              Clinical Impact Metrics
+            </span>
+          </div>
+
+          <div className="flex items-center gap-3 text-xs text-teal-100/95">
+            <span className="inline-flex items-center gap-1.5 font-medium">
+              <Activity className="w-3.5 h-3.5 text-teal-200" strokeWidth={1.75} />
+              Verified Real-Time Telehealth Standards
+            </span>
+          </div>
+        </div>
+
+        {/* 4 Interactive Glassmorphic Metric Cards */}
+        <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+          {METRICS.map((m, i) => {
+            const Icon = m.icon;
+            return (
+              <motion.div
+                key={m.label}
+                initial={{ opacity: 0, y: 20 }}
+                animate={isBannerInView ? { opacity: 1, y: 0 } : {}}
+                transition={{
+                  duration: 0.45,
+                  delay: i * 0.08,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                whileHover={{ y: -5 }}
+                className="group relative rounded-2xl bg-white/[0.11] hover:bg-white/[0.16] backdrop-blur-md border border-white/15 hover:border-white/30 p-5 transition-colors flex flex-col justify-between overflow-hidden"
+              >
+                {/* Top Icon + Micro-Badge */}
+                <div className="flex items-center justify-between gap-2 mb-4">
+                  <div className="w-11 h-11 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center group-hover:scale-105 transition-transform">
                     <Icon className="w-5 h-5 text-white" strokeWidth={1.75} />
                   </div>
-                  <p className="text-2xl sm:text-3xl font-extrabold tracking-tight">
+                  <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/12 text-teal-50 border border-white/15">
+                    {m.badge}
+                  </span>
+                </div>
+
+                {/* Animated Metric Number + Labels */}
+                <div>
+                  <p className="font-heading text-3xl sm:text-[2.1rem] font-extrabold tracking-tight text-white leading-none">
                     <AnimatedCounter
                       value={m.value}
                       suffix={m.suffix}
                       decimals={m.decimals || 0}
+                      active={isBannerInView}
                     />
                   </p>
-                  <p className="text-xs sm:text-sm text-teal-100">{m.label}</p>
+                  <p className="mt-2 text-sm font-semibold text-white/95">
+                    {m.label}
+                  </p>
+                  <p className="mt-0.5 text-xs text-teal-100/80">{m.sub}</p>
                 </div>
-              );
-            })}
-          </div>
+
+                {/* Animated Progress Accent Bar */}
+                <div className="mt-4 h-1 w-full rounded-full bg-white/15 overflow-hidden">
+                  <motion.div
+                    initial={{ scaleX: 0 }}
+                    animate={isBannerInView ? { scaleX: m.fill } : { scaleX: 0 }}
+                    transition={{ duration: 1.1, delay: 0.25 + i * 0.1, ease: [0.22, 1, 0.36, 1] }}
+                    className="h-full origin-left rounded-full bg-white/85"
+                  />
+                </div>
+              </motion.div>
+            );
+          })}
         </div>
-      </FadeIn>
+      </div>
 
       {/* Patient Feedback Testimonial Slider */}
       <FadeIn delay={0.1} className="mt-14">
