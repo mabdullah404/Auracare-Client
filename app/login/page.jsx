@@ -3,27 +3,19 @@
 import { useState, useEffect, Suspense } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import {
   Mail,
   Lock,
   Eye,
   EyeOff,
   Loader2,
-  ChevronDown,
   ShieldCheck,
-  KeyRound,
 } from "lucide-react";
 import { toast } from "sonner";
 import { signIn, useSession } from "@/lib/auth-client";
 import { AuraCareLogo } from "@/components/AuraCareLogo";
 import { getDashboardPath } from "@/lib/utils";
-
-const DEMO_ACCOUNTS = [
-  { label: "Admin", email: "admin@auracare.com", pass: "Admin@1234" },
-  { label: "Doctor (Operator)", email: "doctor@auracare.com", pass: "Doctor@1234" },
-  { label: "Patient (User)", email: "patient@auracare.com", pass: "Patient@1234" },
-];
 
 function LoginContent() {
   const router = useRouter();
@@ -35,7 +27,6 @@ function LoginContent() {
   const [showPass, setShowPass] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
-  const [demoOpen, setDemoOpen] = useState(false);
 
   const redirectTo = searchParams.get("redirectTo");
 
@@ -195,48 +186,6 @@ function LoginContent() {
             {submitting ? "Signing in..." : "Sign In"}
           </button>
         </form>
-
-        {/* Collapsible Quick Demo Credentials */}
-        <div className="mt-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/50 overflow-hidden">
-          <button
-            type="button"
-            onClick={() => setDemoOpen((v) => !v)}
-            className="w-full flex items-center justify-between px-3.5 py-2.5 text-xs font-semibold text-slate-700 dark:text-slate-300 cursor-pointer"
-          >
-            <span className="inline-flex items-center gap-1.5">
-              <KeyRound className="w-3.5 h-3.5 text-[#0D9488]" strokeWidth={1.75} />
-              Quick Demo Credentials
-            </span>
-            <ChevronDown
-              className={`w-4 h-4 transition-transform ${demoOpen ? "rotate-180" : ""}`}
-            />
-          </button>
-          <AnimatePresence>
-            {demoOpen && (
-              <motion.div
-                initial={{ height: 0, opacity: 0 }}
-                animate={{ height: "auto", opacity: 1 }}
-                exit={{ height: 0, opacity: 0 }}
-                className="px-3.5 pb-3 grid grid-cols-3 gap-1.5"
-              >
-                {DEMO_ACCOUNTS.map((acc) => (
-                  <button
-                    key={acc.email}
-                    type="button"
-                    onClick={() => {
-                      setEmail(acc.email);
-                      setPassword(acc.pass);
-                      toast.info(`Filled ${acc.label} credentials`);
-                    }}
-                    className="py-1.5 px-2 rounded-lg text-[11px] font-semibold bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-[#0D9488] hover:text-[#0D9488] transition-colors cursor-pointer"
-                  >
-                    {acc.label.split(" ")[0]}
-                  </button>
-                ))}
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
 
         <p className="mt-6 text-center text-xs text-slate-600 dark:text-slate-400">
           Don&apos;t have an account?{" "}
